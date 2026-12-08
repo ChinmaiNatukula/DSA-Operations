@@ -1,0 +1,40 @@
+package InsertionOperations;
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+public class InsertAtBegin {
+    Node head;
+    void insertAtBegin(int data) {
+        Node newNode = new Node(data);
+        newNode.next = head;
+        head=newNode;
+    }
+    void display(){
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + " -> ");
+            temp = temp.next;
+        }
+
+        System.out.println("NULL");
+    }
+
+    public static void main(String[] args) {
+
+    	InsertAtBegin list = new InsertAtBegin();
+
+        list.insertAtBegin(10);
+        list.insertAtBegin(20);
+        list.insertAtBegin(30);
+        list.insertAtBegin(5);
+        list.insertAtBegin(24);
+
+        list.display();
+    }
+}
