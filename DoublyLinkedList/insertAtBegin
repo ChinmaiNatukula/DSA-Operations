@@ -1,0 +1,84 @@
+package doublyLinkedList;
+
+public class DoubleInsertCase {
+	public void traverseFromBeg(DoublyListNode node)
+	{
+		while(node.prev!=null) {
+			node=node.prev;
+		}
+		DoublyListNode temp=node;
+		while(node!=null)
+		{
+			System.out.println(node.val+"->");
+			node=node.next;
+		}
+	}
+	public void traverseFromEnd(DoublyListNode node)
+	{
+		while(node.next!=null)
+		{
+			node=node.next;
+		}
+		DoublyListNode temp=node;
+		while(temp!=null)
+		{
+			System.out.println(node.val+"->");
+			node=node.prev;
+		}
+	}
+	public DoublyListNode insertAtBeg(DoublyListNode node,int valToInsert) {
+		while(node.prev!=null)
+		{
+			node=node.prev;
+		}
+		DoublyListNode temp=new DoublyListNode(valToInsert);
+		temp.next=node;
+		node.prev=temp;
+		return temp;
+	}
+	public DoublyListNode insertAtEnd(DoublyListNode node,int valToInsert) {
+		while(node.prev!=null)
+		{
+			node=node.prev;
+		}
+		DoublyListNode temp=new DoublyListNode(valToInsert);
+		node.next=temp;
+		temp.prev=node;
+		return temp;
+	}
+	public void insertAtPos(DoublyListNode node,int pos,int valToInsert)
+	{
+		while(node.prev!=null)
+		{
+			node=node.prev;
+		}
+		for(int i=1;i<pos-1;i++)
+		{
+			node=node.next;
+		}
+		DoublyListNode temp=new DoublyListNode(valToInsert);
+		temp.next=node.next;
+		temp.prev=node;
+		node.next.prev=temp;
+		node.next=temp;
+	}
+	public static void main(String[] args) {
+		DoublyListNode l1=new DoublyListNode(4);
+		DoublyListNode l2=new DoublyListNode(6);
+		DoublyListNode l3=new DoublyListNode(8);
+		l1.next=l2;
+		l2.next=l1;
+		l2.next=l3;
+		l3.next=l2;
+		DoubleInsertCase dc=new DoubleInsertCase();
+		System.out.print("traverse from beg");
+		dc.traverseFromEnd(l3);
+		System.out.println();
+		System.out.println("traverse from end");
+		dc.traverseFromEnd(l1);
+		System.out.println();
+		DoublyListNode tt=dc.insertAtBeg(l1, 2);
+		System.out.println("insert at beg");
+		dc.traverseFromBeg(tt);
+	}
+}
